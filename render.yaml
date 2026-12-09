@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: buildvoice-shop-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SPEECH_CALL_LIMIT
+        value: "0"
+  - type: web
+    name: buildvoice-shop
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_API_HOST
+        fromService:
+          type: web
+          name: buildvoice-shop-api
+          envVarKey: RENDER_EXTERNAL_HOSTNAME

@@ -1,0 +1,9 @@
+*
+!app/
+!app/**
+!eval/
+!eval/**
+!pyproject.toml
+!uv.lock
+**/__pycache__/
+eval/clips/
